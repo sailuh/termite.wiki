@@ -46,6 +46,7 @@ The main function performs these steps:
 8. It then reads the source corpus and writes a list of tokens as output. A folder called tokens gets created which contains this list file as tokens.txt
 
 **STMT/Mallet**
+
 9. The execute.py function then checks model_library and verifies if it's stmt or mallet ( I am not sure about the difference between two, I will look further into their difference and significance)
 10. Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file. 
 11. To be continued.. 
