@@ -29,12 +29,14 @@ For the reference article of this tool, see: http://vis.stanford.edu/files/2012-
 The main function performs these steps:
 
 **Argument Parsing**
+
 1. parse all the arguments provided by user and ensures that a valid config file is being passed as an argument.
 2. Reads in the default values from the config line
 3. Checks if user has passed the optional arguments, if yes, it overrides the default values with these optional arguments values. 
 4. runs the execute function of Execute class using final arguments values. 
 
 **Logging**
+
 5. execute function recheck the argument value to ensure these are NOT NONE and then enters these values along with current date and time in the logger info file. 
 
 **Tokens**
