@@ -13,3 +13,7 @@ Since then, other Termite versions have been created. However, due to the increa
 
 
 For the reference article of this tool, see: http://vis.stanford.edu/files/2012-Termite-AVI.pdf
+
+# Execute.py 
+
+--./execute.py --corpus-path <corpus_file> example_lda.cfg --model-path <any_path_for_model> --data-path <any_path_for_output>
