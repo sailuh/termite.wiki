@@ -20,23 +20,30 @@ The main function performs these steps:
 
 **Argument Parsing**
 
-1. 1.[parse all the arguments provided by user and ensures that a valid config file is being passed as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L102-L112)
-1. 2.[Reads in the default values from the config line](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L124-L143)
-1. 3.[Checks if user has passed the optional arguments, if yes, it overrides the default values with these optional arguments values.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L146-L161)
-1. 4.[Triggers the execute function of Execute class using final arguments values.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L163)
+ * 1.1 [parse all the arguments provided by user and ensures that a valid config file is being passed as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L102-L112)
+
+ * 1.2 [Reads in the default values from the config line](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L124-L143)
+
+ * 1.3 [Checks if user has passed the optional arguments, if yes, it overrides the default values with these optional arguments values.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L146-L161)
+
+ * 1.4 [Triggers the execute function of Execute class using final arguments values.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L163)
 
 **Logging**
 
-1. 5.[execute function recheck the argument value to ensure these are NOT NONE and then enters these values along with current date and time in the logger info file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L48-L68)
+ * 1.5 [execute function recheck the argument value to ensure these are NOT NONE and then enters these values along with current date and time in the logger info file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L48-L68)
 
 **Tokens**
 
-1. 6.[It then triggers the execute function of Tokenize class from tokenize.py file, followed by the input corpus_format, corpus_path, data_path, tokenization where this tokenization is the default tokenization from the config file. --I will look further into this](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L70-L71)
-2. 1.[In case this tokenization is NONE, the execute functions set the tokenization value accordingly.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/tokenize.py#L36-L49)
-2. 2.[It then reads the source corpus and writes a list of tokens as output. A folder called tokens gets created which contains this list file as tokens.txt](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/tokenize.py#L72-L81)
+ * 1.6 [It then triggers the execute function of Tokenize class from tokenize.py file, followed by the input corpus_format, corpus_path, data_path, tokenization where this tokenization is the default tokenization from the config file. --I will look further into this](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L70-L71)
+
+ * 2.1 [In case this tokenization is NONE, the execute functions set the tokenization value accordingly.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/tokenize.py#L36-L49)
+
+ * 2.2 [It then reads the source corpus and writes a list of tokens as output. A folder called tokens gets created which contains this list file as tokens.txt](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/tokenize.py#L72-L81)
 
 **STMT/Mallet**
 
-1. 7.The execute.py function then checks model_library and verifies if it's stmt or mallet-- I am not sure about the difference between two, I will look further into their differences and significance
-1. 8.[Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L73-L80)
- To be continued.. 
+ * 1.7 The execute.py function then checks model_library and verifies if it's stmt or mallet-- I am not sure about the difference between two, I will look further into their differences and significance
+
+ * 1.8 [Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L73-L80)
+
+To be continued.. 
