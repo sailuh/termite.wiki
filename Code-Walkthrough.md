@@ -40,4 +40,3 @@ The main function performs these steps:
 1.7.The execute.py function then checks model_library and verifies if it's stmt or mallet-- I am not sure about the difference between two, I will look further into their differences and significance
 1.8.[Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L73-L80)
  To be continued.. 
-[Google](https://google.com)
