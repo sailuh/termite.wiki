@@ -46,4 +46,42 @@ The main function performs these steps:
 
  * 1.8 [Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L73-L80)
 
-To be continued.. 
+ * 3.1 [The train_mallet.sh creates the output folder first.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L21-L23)
+
+ * 3.2 [It then import the data into mallet, learn latent topics and creates below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L26-L43)
+
+   * text.vectors
+   * output.model
+   * output-topic-keys.txt
+   * topic-word-weights.txt
+   * word-topic-counts.txt
+
+ * 3.2 [If it's stmt then it performs below steps](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L21-L40)
+   * unpack topic-term-distribution.csv
+   * Generate topic-index list
+   * Copy term-index list
+   * Extract doc-index list
+   * Extract list of term frequencies
+
+**Compute Saliency**
+
+ * 1.9 [The execute.py runs ComputeSaliency.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L83-L84)
+
+**Compute Similarity**
+
+ * 1.10 [The execute.py runs ComputeSimilarity.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L86-L87)
+
+**Compute Seriation**
+ * 1.11 [The execute.py runs ComputeSeriation.execute function and passes data path and number of seriated terms as arguments.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L89-L90)
+
+**Prepare Data** 
+
+ * 1.12 [The execute.py runs PrepareDataForClient.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L92-L93)
+
+**Prepare Visualization** 
+
+ * 1.13 [The execute.py runs prepare_vis_for_client.sh which copies files necessary to run the client to the specified path’s public_html directory.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L95-L97)
+
+ * 8.1 Prepare_vis_for_client.sh performs below actions:
+    * Navigates to public_html library
+    * Copy the js and css file to this folder
