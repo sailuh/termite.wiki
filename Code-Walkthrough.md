@@ -67,6 +67,17 @@ The main function performs these steps:
 
  * 1.9 [The execute.py runs ComputeSaliency.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L83-L84)
 
+ * 4.1 [The data path should have term-topic probability distribution stored in 3 separate files:
+   * 'term-topic-matrix.txt'- It contains the entries of the matrix.
+   * 'term-index.txt'- It contains the terms corresponding to the rows of the matrix.
+   * 'topic-index.txt' contains the topic labels corresponding to the columns of the matrix.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L20-L23)
+
+ * 4.2 [It then computes topic info, term info and rank the results.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L59-L62)
+
+ * 4.3.1 [It then writes the results into the disk](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L64-L65)
+ 
+ * 4.3.2 [The output is a list of term distinctiveness and saliency values. The output is term info and topic info files in json and txt format.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L25-L35)
+    
 **Compute Similarity**
 
  * 1.10 [The execute.py runs ComputeSimilarity.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L86-L87)
