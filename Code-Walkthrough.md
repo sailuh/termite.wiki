@@ -67,7 +67,7 @@ The main function performs these steps:
 
  * 1.9 [The execute.py runs ComputeSaliency.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L83-L84)
 
- * 4.1 [The data path should have term-topic probability distribution stored in 3 separate files:]](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L20-L23)
+ * 4.1 [The data path should have term-topic probability distribution stored in 3 separate files:](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L20-L23)
    * 'term-topic-matrix.txt'- It contains the entries of the matrix.
    * 'term-index.txt'- It contains the terms corresponding to the rows of the matrix.
    * 'topic-index.txt' contains the topic labels corresponding to the columns of the matrix.
