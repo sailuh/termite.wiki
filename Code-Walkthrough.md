@@ -102,3 +102,34 @@ The main function performs these steps:
  * 8.1 Prepare_vis_for_client.sh performs below actions:
     * Navigates to public_html library
     * Copy the js and css file to this folder
+
+## Output Folder Structure
+
+The output folder structure, specified as a parameter when executing the code and on lines: 
+
+ * [LDA Output Folder - Chosen inside the main output folder](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/example.cfg#L24)
+ * [Main output folder](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/example.cfg#L38)
+
+Has the following format:
+
+```
+├── model
+│   ├── term-index.txt
+│   ├── term-topic-matrix.txt
+│   └── topic-index.txt
+├── saliency
+│   ├── term-info.json
+│   ├── term-info.txt
+│   ├── topic-info.json
+│   └── topic-info.txt
+├── similarity
+│   └── combined-g2.txt
+├── tokens
+│   └── tokens.txt
+└── topic-model
+    ├── output-topic-keys.txt
+    ├── output.model
+    ├── text.vectors
+    ├── topic-word-weights.txt
+    └── word-topic-counts.txt
+```
