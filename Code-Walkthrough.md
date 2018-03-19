@@ -46,9 +46,11 @@ The main function performs these steps:
 
  * 1.8 [Depending on the value of model_library it runs the corresponding .sh file and passes the tokens.txt file.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L73-L80)
 
- * 3.1 [The train_mallet.sh creates the output folder first.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L21-L23)
+ * 3.1 [ The train_mallet.sh expects three arguments, input-file, output-path and num-topics](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L3-L13)
 
- * 3.2 [It then import the data into mallet, learn latent topics and creates below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L26-L43)
+ * 3.2 [It then creates the output folder.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L21-L23)
+
+ * 3.3 [Imports the data into mallet, learn latent topics and creates below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L26-L43)
 
    * text.vectors
    * output.model
@@ -56,7 +58,11 @@ The main function performs these steps:
    * topic-word-weights.txt
    * word-topic-counts.txt
 
- * 3.2 [If it's stmt then it performs below steps](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L21-L40)
+ * 3.4 [Similarly, stmt also expects three arguments, input-file, output-path and num-topics](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L3-L15)
+
+ * 3.5 [It loads lda-learn.scala file, this is the place where it connects with the lda algorithm and creates term-index, etc.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L21-L22)
+
+ * 3.6 [Creates and extracts below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L24-L42)
    * unpack topic-term-distribution.csv
    * Generate topic-index list
    * Copy term-index list
