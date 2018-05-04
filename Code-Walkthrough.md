@@ -50,19 +50,34 @@ The main function performs these steps:
 
  * 3.2 [It then creates the output folder.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L21-L23)
 
- * 3.3 [Imports the data into mallet, learn latent topics and creates below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L26-L43)
+ * 3.3 [It then calls the mallet executable file which is inside the mallet-2.0.7/bin](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L27)
 
-   * text.vectors
+ * 3.4 [The mallet model vectorize the token.txt file and store it in text.vector file](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L28-L34)
+
+ * 3.5 [The train-topic function of the mallet executable file is called to train the topic model from the imported data files. Here text.vector file act as the input.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L37)
+
+ * 3.6 [Below output files are created by the mallet model using Hierarchical LDA model](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_mallet.sh#L39-L43)
+
    * output.model
    * output-topic-keys.txt
    * topic-word-weights.txt
    * word-topic-counts.txt
 
- * 3.4 [Similarly, stmt also expects three arguments, input-file, output-path and num-topics](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L3-L15)
+ * 1.9 [The execute.py file then calls the import_mallet.execute function](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L80)
 
- * 3.5 [It loads lda-learn.scala file, this is the place where it connects with the lda algorithm and creates term-index, etc.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L21-L22)
+ * 3.7 [The import_mallet.execute function reads the output of the mallet executable file and evokes the extractTopicWordWeights function](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/import_mallet.py#L28-L49)
 
- * 3.6 [Creates and extracts below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L24-L42)
+ * 3.8 [The extractTopicWordWeights function reads the content of files and gives us below matrix](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/import_mallet.py#L51-L85)
+
+     * term_tpoic_matrix
+     * term_index
+     * topic_index
+
+ * 3.9 [Similarly, stmt also expects three arguments, input-file, output-path and num-topics](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L3-L15)
+
+ * 3.10 [It loads lda-learn.scala file, this is the place where it connects with the lda algorithm and creates term-index, etc.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L21-L22)
+
+ * 3.11 [Creates and extracts below files](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/train_stmt.sh#L24-L42)
    * unpack topic-term-distribution.csv
    * Generate topic-index list
    * Copy term-index list
@@ -71,7 +86,7 @@ The main function performs these steps:
 
 **Compute Saliency**
 
- * 1.9 [The execute.py runs ComputeSaliency.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L83-L84)
+ * 1.10 [The execute.py runs ComputeSaliency.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L83-L84)
 
  * 4.1 [The data path should have term-topic probability distribution stored in 3 separate files:](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/pipeline/compute_saliency.py#L20-L23)
    * 'term-topic-matrix.txt'- It contains the entries of the matrix.
@@ -86,18 +101,18 @@ The main function performs these steps:
     
 **Compute Similarity**
 
- * 1.10 [The execute.py runs ComputeSimilarity.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L86-L87)
+ * 1.11 [The execute.py runs ComputeSimilarity.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L86-L87)
 
 **Compute Seriation**
- * 1.11 [The execute.py runs ComputeSeriation.execute function and passes data path and number of seriated terms as arguments.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L89-L90)
+ * 1.12 [The execute.py runs ComputeSeriation.execute function and passes data path and number of seriated terms as arguments.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L89-L90)
 
 **Prepare Data** 
 
- * 1.12 [The execute.py runs PrepareDataForClient.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L92-L93)
+ * 1.13 [The execute.py runs PrepareDataForClient.execute function and passes data path as an argument.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L92-L93)
 
 **Prepare Visualization** 
 
- * 1.13 [The execute.py runs prepare_vis_for_client.sh which copies files necessary to run the client to the specified path’s public_html directory.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L95-L97)
+ * 1.14 [The execute.py runs prepare_vis_for_client.sh which copies files necessary to run the client to the specified path’s public_html directory.](https://github.com/sailuh/termite/blob/62cfb58d29354915db2c3f9c726e2ef2a976d4c0/execute.py#L95-L97)
 
  * 8.1 Prepare_vis_for_client.sh performs below actions:
     * Navigates to public_html library
