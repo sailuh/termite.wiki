@@ -11,7 +11,12 @@ Since then, other Termite versions have been created. However, due to the increa
 ## Termite V2 
 
 - [Visualization](https://github.com/uwdata/termite-visualizations)
+
+## Termite V3
+
 - [Server](https://github.com/uwdata/termite-data-server)
 
+
+# References
 
 For the reference article of this tool, see: http://vis.stanford.edu/files/2012-Termite-AVI.pdf
